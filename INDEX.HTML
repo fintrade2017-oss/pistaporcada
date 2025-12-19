@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pista Porcada - Exclusividad Aérea Privilegiada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sky-blue: #e6f7ff;
+            --light-sky: #cce7ff;
+            --medium-sky: #99d1ff;
+            --deep-sky: #4da6ff;
+            --ocean-blue: #0066cc;
+            --navy: #003d7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 102, 204, 0.4), rgba(0, 61, 122, 0.4)), url('images/foto_hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-logo {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+            100% { transform: translateX(-50%) translateY(0px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .btn-language {
+            background: linear-gradient(135deg, var(--deep-sky), var(--ocean-blue));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-language:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-sky), var(--ocean-blue));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--deep-sky);
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sky-bg {
+            background: linear-gradient(135deg, var(--sky-blue), var(--light-sky));
+        }
+
+        /* Cards */
+        .service-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.15);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0, 102, 204, 0.25);
+        }
+
+        .service-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .service-card .card-body {
+            padding: 2rem;
+        }
+
+        .service-card .card-title {
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tables */
+        .membership-table {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.15);
+            background: white;
+        }
+
+        .membership-table th {
+            background: linear-gradient(135deg, var(--deep-sky), var(--ocean-blue));
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 1.1rem;
+        }
+
+        .membership-table td {
+            padding: 18px 15px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--sky-blue);
+        }
+
+        .membership-table tr:nth-child(even) {
+            background-color: var(--sky-blue);
+        }
+
+        .membership-table .highlight {
+            background: linear-gradient(135deg, var(--medium-sky), var(--deep-sky));
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Feature Icons */
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--deep-sky);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.1);
+            color: var(--ocean-blue);
+        }
+
+        /* Image Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.15);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 61, 122, 0.9), transparent);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        /* Protocol Section */
+        .protocol-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.15);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--deep-sky);
+        }
+
+        .protocol-card h3 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy), var(--ocean-blue));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--navy);
+            font-weight: bold;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--medium-sky);
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--deep-sky), var(--ocean-blue));
+            color: white;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle Button -->
+    <div class="language-toggle">
+        <button class="btn btn-language" id="languageToggle">
+            <i class="fas fa-globe"></i> EN
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-logo">
+            <img src="images/logo.png" alt="Pista Porcada Logo" width="250">
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-es="PISTA PORCADA" data-en="PORCADA AIRSTRIP">PISTA PORCADA</h1>
+            <p class="hero-subtitle" data-es="El Cenit de la Exclusividad Aérea" data-en="The Pinnacle of Aerial Exclusivity">El Cenit de la Exclusividad Aérea</p>
+            <a href="#services" class="btn btn-light btn-lg">Descubrir Más</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section sky-bg">
+        <div class="container">
+            <h2 class="section-title" data-es="Servicios Exclusivos" data-en="Exclusive Services">Servicios Exclusivos</h2>
+            <p class="section-subtitle" data-es="Experimenta la aviación privada en su máxima expresión con servicios diseñados para la élite" data-en="Experience private aviation at its finest with services designed for the elite">Experimenta la aviación privada en su máxima expresión con servicios diseñados para la élite</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="images/cardaccess.png" class="card-img-top" alt="Tarjeta de Acceso">
+                        <div class="card-body">
+                            <h3 class="card-title" data-es="Acceso Prioritario QR" data-en="Priority QR Access">Acceso Prioritario QR</h3>
+                            <p class="card-text" data-es="Autorización digital instantánea para acceso directo a todas las instalaciones sin demoras." data-en="Instant digital authorization for direct access to all facilities without delays.">Autorización digital instantánea para acceso directo a todas las instalaciones sin demoras.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="images/airpartner.png" class="card-img-top" alt="Tarjeta VIP Tripulación">
+                        <div class="card-body">
+                            <h3 class="card-title" data-es="Tarjeta VIP Tripulación" data-en="Crew VIP Card">Tarjeta VIP Tripulación</h3>
+                            <p class="card-text" data-es="Acceso exclusivo para tripulación a todas las áreas del hotel y servicios premium." data-en="Exclusive access for crew to all hotel areas and premium services.">Acceso exclusivo para tripulación a todas las áreas del hotel y servicios premium.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <img src="images/catering.png" class="card-img-top" alt="Catering Premium">
+                        <div class="card-body">
+                            <h3 class="card-title" data-es="Catering de Lujo" data-en="Luxury Catering">Catering de Lujo</h3>
+                            <p class="card-text" data-es="Menú gourmet personalizado para tu viaje de regreso, seleccionado por ti mismo." data-en="Personalized gourmet menu for your return trip, selected by yourself.">Menú gourmet personalizado para tu viaje de regreso, seleccionado por ti mismo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocol Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-es="Protocolo de Llegada" data-en="Arrival Protocol">Protocolo de Llegada</h2>
+            <p class="section-subtitle" data-es="Un proceso impecable diseñado para tu comodidad y seguridad" data-en="A flawless process designed for your comfort and security">Un proceso impecable diseñado para tu comodidad y seguridad</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="protocol-card fade-in">
+                        <h3><i class="fas fa-plane-arrival"></i> <span data-es="Proceso de Aterrizaje" data-en="Landing Process">Proceso de Aterrizaje</span></h3>
+                        <img src="images/protocolollegada.png" class="img-fluid rounded mb-3" alt="Protocolo de Llegada">
+                        <p data-es="Nuestro protocolo garantiza una llegada sin contratiempos. Desde el momento en que tu aeronave es detectada en nuestro radar, el equipo de tierra se prepara para recibirte con la máxima discreción y eficiencia." data-en="Our protocol guarantees a hassle-free arrival. From the moment your aircraft is detected on our radar, the ground team prepares to receive you with maximum discretion and efficiency.">Nuestro protocolo garantiza una llegada sin contratiempos. Desde el momento en que tu aeronave es detectada en nuestro radar, el equipo de tierra se prepara para recibirte con la máxima discreción y eficiencia.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="protocol-card fade-in">
+                        <h3><i class="fas fa-dollar-sign"></i> <span data-es="Estructura de Tarifas" data-en="Rate Structure">Estructura de Tarifas</span></h3>
+                        <img src="images/tarifa.png" class="img-fluid rounded mb-3" alt="Tarifas">
+                        <p data-es="Nuestra estructura de precios transparente refleja la calidad de nuestros servicios. Con tarifas competitivas y descuentos significativos para miembros, garantizamos el mejor valor en aviación privada." data-en="Our transparent pricing structure reflects the quality of our services. With competitive rates and significant discounts for members, we guarantee the best value in private aviation.">Nuestra estructura de precios transparente refleja la calidad de nuestros servicios. Con tarifas competitivas y descuentos significativos para miembros, garantizamos el mejor valor en aviación privada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Tiers Section -->
+    <section class="section sky-bg">
+        <div class="container">
+            <h2 class="section-title" data-es="Niveles de Membresía" data-en="Membership Tiers">Niveles de Membresía</h2>
+            <p class="section-subtitle" data-es="Elige el nivel de exclusividad que se adapte a tu estilo de vida" data-en="Choose the level of exclusivity that fits your lifestyle">Elige el nivel de exclusividad que se adapta a tu estilo de vida</p>
+            
+            <div class="table-responsive">
+                <table class="table membership-table">
+                    <thead>
+                        <tr>
+                            <th data-es="SERVICIO" data-en="SERVICE">SERVICIO</th>
+                            <th data-es="EXPLORER" data-en="EXPLORER">EXPLORER</th>
+                            <th data-es="RESIDENCE (Propietario)" data-en="RESIDENCE (Owner)">RESIDENCE (Propietario)</th>
+                            <th data-es="LEGACY (Élite)" data-en="LEGACY (Elite)">LEGACY (Élite)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-es="Aterrizaje (Por operación)" data-en="Landing (Per operation)">Aterrizaje (Por operación)</td>
+                            <td>15% Descuento</td>
+                            <td>30% Descuento</td>
+                            <td class="highlight">Sin cargo (Operaciones limitadas)</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Conserjería Aérea" data-en="Air Concierge">Conserjería Aérea</td>
+                            <td>Estándar</td>
+                            <td>Prioritaria</td>
+                            <td class="highlight">Mayordomo 24/7</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Combustible y Suministros" data-en="Fuel and Supplies">Combustible y Suministros</td>
+                            <td>Costo + 5%</td>
+                            <td>Precio de coste</td>
+                            <td class="highlight">VIP Delivery Incluido</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Seguridad y Mantenimiento" data-en="Security and Maintenance">Seguridad y Mantenimiento</td>
+                            <td>Vigilancia 24/7</td>
+                            <td>Chequeo semanal</td>
+                            <td class="highlight">Chequeo diario y limpieza</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Acceso a Lounge VIP" data-en="Access to VIP Lounge">Acceso a Lounge VIP</td>
+                            <td>Reserva prioritaria</td>
+                            <td>Zona Reservada</td>
+                            <td class="highlight">Suite Privada Vitalicia</td>
+                        </tr>
+                        <tr>
+                            <td data-es="Transporte Terrestre" data-en="Ground Transportation">Transporte Terrestre</td>
+                            <td>Vehículo estándar</td>
+                            <td>Vehículo premium</td>
+                            <td class="highlight">Helicóptero privado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marina & Beach Club Services -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-es="Servicios de Marina & Beach Club" data-en="Marina & Beach Club Services">Servicios de Marina & Beach Club</h2>
+            <p class="section-subtitle" data-es="La integración perfecta entre cielo y mar para una experiencia completa" data-en="The perfect integration between sky and sea for a complete experience">La integración perfecta entre cielo y mar para una experiencia completa</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-anchor"></i> <span data-es="Servicios en la Marina" data-en="Marina Services">Servicios en la Marina</span></h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Atraques con descuentos exclusivos" data-en="Berths with exclusive discounts">Atraques con descuentos exclusivos</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Conserjería náutica personalizada" data-en="Personalized nautical concierge">Conserjería náutica personalizada</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Abastecimiento VIP a bordo" data-en="VIP provisioning on board">Abastecimiento VIP a bordo</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Seguridad y mantenimiento 24/7" data-en="24/7 security and maintenance">Seguridad y mantenimiento 24/7</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-umbrella-beach"></i> <span data-es="Punto de Acceso al Mar" data-en="Beach Access Point">Punto de Acceso al Mar</span></h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Deportes acuáticos sin motor ilimitados" data-en="Unlimited non-motorized water sports">Deportes acuáticos sin motor ilimitados</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Motos de agua con tarifas preferenciales" data-en="Jet skis with preferential rates">Motos de agua con tarifas preferenciales</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Transporte marina-villa exclusivo" data-en="Exclusive marina-villa transportation">Transporte marina-villa exclusivo</span></li>
+                                <li class="mb-2"><i class="fas fa-check text-success"></i> <span data-es="Acceso a Chillout/Chiringuito VIP" data-en="Access to VIP Chillout/Chiringuito">Acceso a Chillout/Chiringuito VIP</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merchandising Gallery -->
+    <section class="section sky-bg">
+        <div class="container">
+            <h2 class="section-title" data-es="Exclusiva Colección Capitán" data-en="Exclusive Captain Collection">Exclusiva Colección Capitán</h2>
+            <p class="section-subtitle" data-es="El distintivo de pertenencia a un club selecto" data-en="The distinctive mark of belonging to an exclusive club">El distintivo de pertenencia a un club selecto</p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/cosas.png" alt="Merchandising Exclusivo">
+                        <div class="gallery-caption">
+                            <p data-es="Colección Completa" data-en="Complete Collection">Colección Completa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/platocapitan.png" alt="Plato Capitán">
+                        <div class="gallery-caption">
+                            <p data-es="Plato de Capitán Premium" data-en="Premium Captain's Plate">Plato de Capitán Premium</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/estuchegafas.png" alt="Estuche Gafas">
+                        <div class="gallery-caption">
+                            <p data-es="Estuche de Gafas Exclusivo" data-en="Exclusive Glasses Case">Estuche de Gafas Exclusivo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="protocol-card">
+                        <h3><i class="fas fa-gift"></i> <span data-es="Kit de Bienvenida del Capitán" data-en="Captain's Welcome Kit">Kit de Bienvenida del Capitán</span></h3>
+                        <p data-es="Cada nuevo miembro recibe al ingresar su equipo oficial de Pista Porcada:" data-en="Each new member receives upon joining their official Pista Porcada gear:">Cada nuevo miembro recibe al ingresar su equipo oficial de Pista Porcada:</p>
+                        <ul class="list-unstyled row mt-3">
+                            <li class="col-md-4 mb-2"><i class="fas fa-star text-warning"></i> <span data-es="Gorra de Capitán Premium con bordado dorado" data-en="Premium Captain's Cap with gold embroidery">Gorra de Capitán Premium con bordado dorado</span></li>
+                            <li class="col-md-4 mb-2"><i class="fas fa-star text-warning"></i> <span data-es="Polo náutico y bermudas técnicas" data-en="Nautical polo and technical shorts">Polo náutico y bermudas técnicas</span></li>
+                            <li class="col-md-4 mb-2"><i class="fas fa-star text-warning"></i> <span data-es="Tarjeta de miembro en fibra de carbono" data-en="Member card in carbon fiber">Tarjeta de miembro en fibra de carbono</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-es="Características Exclusivas" data-en="Exclusive Features">Características Exclusivas</h2>
+            <p class="section-subtitle" data-es="Detalles que marcan la diferencia en tu experiencia" data-en="Details that make the difference in your experience">Detalles que marcan la diferencia en tu experiencia</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="feature-icon me-3">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h3 data-es="Seguridad Máxima" data-en="Maximum Security">Seguridad Máxima</h3>
+                            <p data-es="Protocolos de seguridad de nivel internacional con personal especializado y tecnología de vanguardia." data-en="International level security protocols with specialized personnel and cutting-edge technology.">Protocolos de seguridad de nivel internacional con personal especializado y tecnología de vanguardia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="feature-icon me-3">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3 data-es="Disponibilidad 24/7" data-en="24/7 Availability">Disponibilidad 24/7</h3>
+                            <p data-es="Operaciones continuas sin interrupciones, con equipo de apoyo disponible en todo momento." data-en="Continuous operations without interruptions, with support team available at all times.">Operaciones continuas sin interrupciones, con equipo de apoyo disponible en todo momento.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="feature-icon me-3">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h3 data-es="Acceso Global" data-en="Global Access">Acceso Global</h3>
+                            <p data-es="Conexiones con pistas exclusivas en todo el mundo a través de nuestra red premium." data-en="Connections with exclusive strips worldwide through our premium network.">Conexiones con pistas exclusivas en todo el mundo a través de nuestra red premium.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="feature-icon me-3">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h3 data-es="Servicio Personalizado" data-en="Personalized Service">Servicio Personalizado</h3>
+                            <p data-es="Atención individualizada que anticipa tus necesidades y adapta cada servicio." data-en="Individualized attention that anticipates your needs and adapts each service.">Atención individualizada que anticipa tus necesidades y adapta cada servicio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title" data-es="Únete a la Élite Aérea" data-en="Join the Aerial Elite">Únete a la Élite Aérea</h2>
+            <p class="mb-4" data-es="Descubre cómo Pista Porcada puede elevar tu experiencia a nuevas alturas" data-en="Discover how Pista Porcada can elevate your experience to new heights">Descubre cómo Pista Porcada puede elevar tu experiencia a nuevas alturas</p>
+            <button class="btn btn-cta" data-bs-toggle="modal" data-bs-target="#contactModal" data-es="Solicitar Información Exclusiva" data-en="Request Exclusive Information">Solicitar Información Exclusiva</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PISTA PORCADA by TAKYMA INVESTMENT PIONEER</p>
+            <div class="mt-3">
+                <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel" data-es="Solicitar Información de Membresía" data-en="Request Membership Information">Solicitar Información de Membresía</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label" data-es="Nombre" data-en="First Name">Nombre</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label" data-es="Apellido" data-en="Last Name">Apellido</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label" data-es="Correo Electrónico" data-en="Email">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label" data-es="Teléfono" data-en="Phone">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="membership" class="form-label" data-es="Nivel de Membresía de Interés" data-en="Membership Level of Interest">Nivel de Membresía de Interés</label>
+                            <select class="form-select" id="membership">
+                                <option value="explorer" data-es="Explorer" data-en="Explorer">Explorer</option>
+                                <option value="residence" data-es="Residence (Propietario)" data-en="Residence (Owner)">Residence (Propietario)</option>
+                                <option value="legacy" data-es="Legacy (Élite)" data-en="Legacy (Elite)">Legacy (Élite)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label" data-es="Mensaje" data-en="Message">Mensaje</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary" data-es="Enviar Solicitud" data-en="Send Request">Enviar Solicitud</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const languageToggle = document.getElementById('languageToggle');
+            let currentLanguage = 'es';
+            
+            languageToggle.addEventListener('click', function() {
+                currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+                languageToggle.innerHTML = `<i class="fas fa-globe"></i> ${currentLanguage === 'es' ? 'EN' : 'ES'}`;
+                
+                document.querySelectorAll('[data-es][data-en]').forEach(element => {
+                    element.textContent = element.getAttribute(`data-${currentLanguage}`);
+                });
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Fade in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.protocol-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
